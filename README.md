@@ -6,6 +6,20 @@ A browser extension designed to programmatically capture, timestamp, and export 
 
 ---
 
+## Why this exists
+
+Teams can only give you a transcript if someone explicitly starts **Record** or **Transcribe** in the meeting. In practice that often doesn't work:
+
+* Your organization may have recording and transcription switched off, or limited to certain accounts or licenses.
+* Only the organizer or presenters may be allowed to start it, so as an attendee you can't.
+* Starting a recording is a big step for a quick call, and the files end up in the organizer's OneDrive or SharePoint, not with you.
+
+Live captions are different. Any participant can turn them on for themselves, but Teams doesn't save them anywhere: once a line scrolls away, it's gone. This extension fills that gap. It reads the captions shown on your screen and saves them as a text file on your own computer, so you get a transcript without anyone having to start a recording or transcription in Teams.
+
+Captions are still a record of what people said, so follow your organization's policies and let participants know when you're keeping notes this way.
+
+---
+
 ## Features
 
 * **Real-Time Capture**: Periodically scans the Teams DOM to extract caption text and speaker names.
