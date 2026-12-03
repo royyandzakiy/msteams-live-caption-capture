@@ -2,6 +2,8 @@
 
 A browser extension designed to programmatically capture, timestamp, and export live closed captions from Microsoft Teams meetings. This tool provides a reliable way to maintain meeting transcripts locally without relying on built-in recording or transcription services that may be restricted by organization policies.
 
+**[⬇ Download the latest version](https://github.com/royyandzakiy/msteams-live-caption-capture/releases/latest)**, then follow the [step-by-step setup](#installation-and-setup).
+
 ---
 
 ## Features
@@ -18,10 +20,53 @@ A browser extension designed to programmatically capture, timestamp, and export 
 
 ## Installation and Setup
 
-1.  **Enable Developer Mode**: Open your browser's extension management page (`chrome://extensions`). Toggle the **Developer mode** switch in the top right corner.
-2.  **Load Extension**: Click **Load unpacked** and select the directory containing the extension files (`manifest.json`, `capture.js`, `popup.js`, `popup.html`).
-3.  **Enable Captions in Teams**: Start or join a Microsoft Teams meeting via the web browser. You **must** turn on **Live Captions** within the Teams "More" menu for the extension to function.
-4.  **Pin for Easy Access**: Pin the extension to your toolbar to monitor capture status and message counts.
+No coding needed. It takes about 2 minutes, and you only do it once.
+
+**What you need:** Google Chrome (Microsoft Edge works the same way), and Teams opened in the browser at [teams.microsoft.com](https://teams.microsoft.com). The Teams desktop app is not supported.
+
+### Step 1: Download the extension
+
+1. Go to the **[latest release](https://github.com/royyandzakiy/msteams-live-caption-capture/releases/latest)**.
+2. Scroll down to **Assets** and click **`teams-live-caption-capture-v1.0.zip`** (the version number may be higher). Ignore the two "Source code" files.
+
+### Step 2: Unzip it
+
+1. Open your Downloads folder, right-click the zip file and choose **Extract All…** (Windows) or double-click it (Mac).
+2. You now have a folder called **`teams-live-caption-capture`**. Move it somewhere you won't delete it by accident, such as your Documents folder. Chrome loads the extension from this folder, so if the folder is deleted the extension stops working.
+
+### Step 3: Add it to Chrome
+
+1. Open Chrome, type `chrome://extensions` in the address bar and press Enter. (In Edge: `edge://extensions`.)
+2. Turn on the **Developer mode** switch in the top right corner (in Edge it is in the left sidebar). This only allows Chrome to load extensions from a folder on your computer.
+3. Click **Load unpacked**, which appears at the top left.
+4. Select the **`teams-live-caption-capture`** folder from Step 2 and click **Select Folder**. Pick the folder itself, not a file inside it.
+5. **Teams Live Caption Capture** now shows in your list of extensions.
+
+> If Chrome shows an error mentioning `manifest.json`, you probably selected a folder one level too high. Open it and select the `teams-live-caption-capture` folder inside.
+
+### Step 4: Pin it to the toolbar
+
+Click the puzzle-piece icon to the right of the address bar, then click the pin next to **Teams Live Caption Capture**. Its icon now stays visible, and clicking it opens the control panel.
+
+### Step 5: Turn on live captions in your meeting
+
+1. Join your meeting at [teams.microsoft.com](https://teams.microsoft.com) in Chrome.
+2. Click **More** (the `…` button at the top), then **Language and speech** → **Show live captions**. The shortcut is `Alt + Shift + C`.
+3. Captions now appear at the bottom of the meeting, and the extension starts saving them on its own.
+
+The extension can only save what Teams shows as captions, so if captions are off, nothing is captured.
+
+### Step 6: Get your transcript
+
+When the meeting ends or you close the tab, the transcript downloads automatically as a `.txt` file to your Downloads folder, named after the meeting. You can also click the extension icon and press **Download Transcript** at any time.
+
+### Updating to a newer version
+
+Download the new zip from the [latest release](https://github.com/royyandzakiy/msteams-live-caption-capture/releases/latest), unzip it, and replace the old `teams-live-caption-capture` folder with the new one. Then go to `chrome://extensions` and click the circular reload arrow on the extension's card.
+
+### For developers
+
+To run from source instead, clone this repository and use **Load unpacked** on the repository folder.
 
 ---
 
@@ -58,12 +103,20 @@ Click **Download Transcript** to generate a `.txt` file. The format is as follow
 * **DOM Dependency**: This extension relies on specific Microsoft Teams CSS classes (`.fui-ChatMessageCompact`) and data attributes (`data-tid`). If Microsoft updates the Teams UI structure, the extension may require an update to its selectors.
 * **Caption Visibility**: The extension can only capture what is rendered on the screen. If live captions are turned off in the Teams interface, the capture process will pause.
 * **Background Throttling**: If the Teams tab is discarded or heavily throttled by the browser's energy-saver mode, capture intervals may become irregular. Keeping the Teams tab active or in a separate window is recommended.
-* **Memory Management**: Captured messages are stored in a local `Map`. While there is a 30-minute cleanup cycle for stale data, extremely long meetings (4+ hours) with high-density captions may increase browser memory usage. It is recommended to download and clear the transcript periodically for very long sessions.
+* **Memory Management**: Captured messages are stored in a local `Map` for the whole session and are not cleaned up automatically, so extremely long meetings (4+ hours) with high-density captions may increase browser memory usage. It is recommended to download and clear the transcript periodically for very long sessions.
 
 ---
 
 ## Screenshots
 
-![alt text](img/chrome-extension.png)
-![alt text](img/activating-live-captions.png)
-![alt text](img/downloaded-captions.png)
+**The extension's control panel**
+
+![Extension popup](img/chrome-extension.png)
+
+**Turning on live captions in Teams**
+
+![Activating live captions](img/activating-live-captions.png)
+
+**A downloaded transcript**
+
+![Downloaded transcript](img/downloaded-captions.png)
